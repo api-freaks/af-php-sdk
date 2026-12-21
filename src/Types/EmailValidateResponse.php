@@ -50,16 +50,16 @@ class EmailValidateResponse extends JsonSerializableType
     public EmailValidateResponseDomain $domain;
 
     /**
-     * @var EmailValidateResponseAccount $account
+     * @var ?EmailValidateResponseAccount $account
      */
     #[JsonProperty('account')]
-    public EmailValidateResponseAccount $account;
+    public ?EmailValidateResponseAccount $account;
 
     /**
-     * @var EmailValidateResponseDns $dns
+     * @var ?EmailValidateResponseDns $dns
      */
     #[JsonProperty('dns')]
-    public EmailValidateResponseDns $dns;
+    public ?EmailValidateResponseDns $dns;
 
     /**
      * @var ?string $ip
@@ -80,10 +80,10 @@ class EmailValidateResponse extends JsonSerializableType
      *   validEmail: value-of<EmailValidateResponseValidEmail>,
      *   validSyntax: bool,
      *   domain: EmailValidateResponseDomain,
-     *   account: EmailValidateResponseAccount,
-     *   dns: EmailValidateResponseDns,
      *   name?: ?string,
      *   reason?: ?string,
+     *   account?: ?EmailValidateResponseAccount,
+     *   dns?: ?EmailValidateResponseDns,
      *   ip?: ?string,
      *   address?: ?EmailValidateResponseAddress,
      * } $values
@@ -98,8 +98,8 @@ class EmailValidateResponse extends JsonSerializableType
         $this->validEmail = $values['validEmail'];
         $this->validSyntax = $values['validSyntax'];
         $this->domain = $values['domain'];
-        $this->account = $values['account'];
-        $this->dns = $values['dns'];
+        $this->account = $values['account'] ?? null;
+        $this->dns = $values['dns'] ?? null;
         $this->ip = $values['ip'] ?? null;
         $this->address = $values['address'] ?? null;
     }

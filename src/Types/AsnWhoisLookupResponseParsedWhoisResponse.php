@@ -27,10 +27,10 @@ class AsnWhoisLookupResponseParsedWhoisResponse extends JsonSerializableType
     public array $autNums;
 
     /**
-     * @var AsnWhoisLookupResponseParsedWhoisResponseOrganization $organization
+     * @var ?AsnWhoisLookupResponseParsedWhoisResponseOrganization $organization
      */
     #[JsonProperty('organization')]
-    public AsnWhoisLookupResponseParsedWhoisResponseOrganization $organization;
+    public ?AsnWhoisLookupResponseParsedWhoisResponseOrganization $organization;
 
     /**
      * @var array<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> $technicalContacts
@@ -39,10 +39,10 @@ class AsnWhoisLookupResponseParsedWhoisResponse extends JsonSerializableType
     public array $technicalContacts;
 
     /**
-     * @var array<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> $abuseContacts
+     * @var ?array<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> $abuseContacts
      */
     #[JsonProperty('abuse_contacts'), ArrayType([AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem::class])]
-    public array $abuseContacts;
+    public ?array $abuseContacts;
 
     /**
      * @var ?string $queryTime Timestamp when the WHOIS query was executed, in `YYYY-MM-DD HH:mm:ss` format — not ISO 8601 (no `T` separator, no milliseconds, no `Z`).
@@ -67,9 +67,9 @@ class AsnWhoisLookupResponseParsedWhoisResponse extends JsonSerializableType
      *   status: bool,
      *   whoisServer: string,
      *   autNums: array<AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem>,
-     *   organization: AsnWhoisLookupResponseParsedWhoisResponseOrganization,
      *   technicalContacts: array<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem>,
-     *   abuseContacts: array<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>,
+     *   organization?: ?AsnWhoisLookupResponseParsedWhoisResponseOrganization,
+     *   abuseContacts?: ?array<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>,
      *   queryTime?: ?string,
      *   rWhoisRawResponse?: ?string,
      *   whoisRawResponse?: ?string,
@@ -81,9 +81,9 @@ class AsnWhoisLookupResponseParsedWhoisResponse extends JsonSerializableType
         $this->status = $values['status'];
         $this->whoisServer = $values['whoisServer'];
         $this->autNums = $values['autNums'];
-        $this->organization = $values['organization'];
+        $this->organization = $values['organization'] ?? null;
         $this->technicalContacts = $values['technicalContacts'];
-        $this->abuseContacts = $values['abuseContacts'];
+        $this->abuseContacts = $values['abuseContacts'] ?? null;
         $this->queryTime = $values['queryTime'] ?? null;
         $this->rWhoisRawResponse = $values['rWhoisRawResponse'] ?? null;
         $this->whoisRawResponse = $values['whoisRawResponse'] ?? null;

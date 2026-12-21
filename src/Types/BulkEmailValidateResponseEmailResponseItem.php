@@ -50,16 +50,16 @@ class BulkEmailValidateResponseEmailResponseItem extends JsonSerializableType
     public BulkEmailValidateResponseEmailResponseItemDomain $domain;
 
     /**
-     * @var BulkEmailValidateResponseEmailResponseItemAccount $account
+     * @var ?BulkEmailValidateResponseEmailResponseItemAccount $account
      */
     #[JsonProperty('account')]
-    public BulkEmailValidateResponseEmailResponseItemAccount $account;
+    public ?BulkEmailValidateResponseEmailResponseItemAccount $account;
 
     /**
-     * @var BulkEmailValidateResponseEmailResponseItemDns $dns
+     * @var ?BulkEmailValidateResponseEmailResponseItemDns $dns
      */
     #[JsonProperty('dns')]
-    public BulkEmailValidateResponseEmailResponseItemDns $dns;
+    public ?BulkEmailValidateResponseEmailResponseItemDns $dns;
 
     /**
      * @var ?string $ip
@@ -80,10 +80,10 @@ class BulkEmailValidateResponseEmailResponseItem extends JsonSerializableType
      *   validEmail: value-of<BulkEmailValidateResponseEmailResponseItemValidEmail>,
      *   validSyntax: bool,
      *   domain: BulkEmailValidateResponseEmailResponseItemDomain,
-     *   account: BulkEmailValidateResponseEmailResponseItemAccount,
-     *   dns: BulkEmailValidateResponseEmailResponseItemDns,
      *   name?: ?string,
      *   reason?: ?string,
+     *   account?: ?BulkEmailValidateResponseEmailResponseItemAccount,
+     *   dns?: ?BulkEmailValidateResponseEmailResponseItemDns,
      *   ip?: ?string,
      *   address?: ?BulkEmailValidateResponseEmailResponseItemAddress,
      * } $values
@@ -98,8 +98,8 @@ class BulkEmailValidateResponseEmailResponseItem extends JsonSerializableType
         $this->validEmail = $values['validEmail'];
         $this->validSyntax = $values['validSyntax'];
         $this->domain = $values['domain'];
-        $this->account = $values['account'];
-        $this->dns = $values['dns'];
+        $this->account = $values['account'] ?? null;
+        $this->dns = $values['dns'] ?? null;
         $this->ip = $values['ip'] ?? null;
         $this->address = $values['address'] ?? null;
     }

@@ -17,16 +17,16 @@ class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem extends JsonSerializa
     public string $autNum;
 
     /**
-     * @var string $asHandle
+     * @var ?string $asHandle
      */
     #[JsonProperty('as_handle')]
-    public string $asHandle;
+    public ?string $asHandle;
 
     /**
-     * @var string $asName
+     * @var ?string $asName
      */
     #[JsonProperty('as_name')]
-    public string $asName;
+    public ?string $asName;
 
     /**
      * @var array<string> $techContacts
@@ -35,22 +35,22 @@ class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem extends JsonSerializa
     public array $techContacts;
 
     /**
-     * @var array<string> $abuseContacts
+     * @var ?array<string> $abuseContacts
      */
     #[JsonProperty('abuse_contacts'), ArrayType(['string'])]
-    public array $abuseContacts;
+    public ?array $abuseContacts;
 
     /**
-     * @var DateTime $dateCreated
+     * @var ?DateTime $dateCreated
      */
     #[JsonProperty('date_created'), Date(Date::TYPE_DATE)]
-    public DateTime $dateCreated;
+    public ?DateTime $dateCreated;
 
     /**
-     * @var DateTime $dateUpdated
+     * @var ?DateTime $dateUpdated
      */
     #[JsonProperty('date_updated'), Date(Date::TYPE_DATE)]
-    public DateTime $dateUpdated;
+    public ?DateTime $dateUpdated;
 
     /**
      * @var string $source
@@ -59,10 +59,10 @@ class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem extends JsonSerializa
     public string $source;
 
     /**
-     * @var ?string $description
+     * @var ?array<string> $description
      */
-    #[JsonProperty('description')]
-    public ?string $description;
+    #[JsonProperty('description'), ArrayType(['string'])]
+    public ?array $description;
 
     /**
      * @var ?string $country
@@ -71,10 +71,10 @@ class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem extends JsonSerializa
     public ?string $country;
 
     /**
-     * @var ?array<string> $status
+     * @var ?string $status
      */
-    #[JsonProperty('status'), ArrayType(['string'])]
-    public ?array $status;
+    #[JsonProperty('status')]
+    public ?string $status;
 
     /**
      * @var ?array<string> $memberOf
@@ -151,16 +151,16 @@ class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem extends JsonSerializa
     /**
      * @param array{
      *   autNum: string,
-     *   asHandle: string,
-     *   asName: string,
      *   techContacts: array<string>,
-     *   abuseContacts: array<string>,
-     *   dateCreated: DateTime,
-     *   dateUpdated: DateTime,
      *   source: string,
-     *   description?: ?string,
+     *   asHandle?: ?string,
+     *   asName?: ?string,
+     *   abuseContacts?: ?array<string>,
+     *   dateCreated?: ?DateTime,
+     *   dateUpdated?: ?DateTime,
+     *   description?: ?array<string>,
      *   country?: ?string,
-     *   status?: ?array<string>,
+     *   status?: ?string,
      *   memberOf?: ?array<string>,
      *   importVia?: ?array<string>,
      *   import?: ?array<string>,
@@ -179,12 +179,12 @@ class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem extends JsonSerializa
         array $values,
     ) {
         $this->autNum = $values['autNum'];
-        $this->asHandle = $values['asHandle'];
-        $this->asName = $values['asName'];
+        $this->asHandle = $values['asHandle'] ?? null;
+        $this->asName = $values['asName'] ?? null;
         $this->techContacts = $values['techContacts'];
-        $this->abuseContacts = $values['abuseContacts'];
-        $this->dateCreated = $values['dateCreated'];
-        $this->dateUpdated = $values['dateUpdated'];
+        $this->abuseContacts = $values['abuseContacts'] ?? null;
+        $this->dateCreated = $values['dateCreated'] ?? null;
+        $this->dateUpdated = $values['dateUpdated'] ?? null;
         $this->source = $values['source'];
         $this->description = $values['description'] ?? null;
         $this->country = $values['country'] ?? null;

@@ -9,22 +9,22 @@ use Apifreaks\Core\Types\ArrayType;
 class DomainSslChainLookupResponseSslCertificatesItemExtensions extends JsonSerializableType
 {
     /**
-     * @var string $authorityKeyIdentifier
+     * @var ?string $authorityKeyIdentifier
      */
     #[JsonProperty('authorityKeyIdentifier')]
-    public string $authorityKeyIdentifier;
+    public ?string $authorityKeyIdentifier;
 
     /**
-     * @var string $subjectKeyIdentifier
+     * @var ?string $subjectKeyIdentifier
      */
     #[JsonProperty('subjectKeyIdentifier')]
-    public string $subjectKeyIdentifier;
+    public ?string $subjectKeyIdentifier;
 
     /**
-     * @var array<string> $keyUsages
+     * @var ?array<string> $keyUsages
      */
     #[JsonProperty('keyUsages'), ArrayType(['string'])]
-    public array $keyUsages;
+    public ?array $keyUsages;
 
     /**
      * @var ?array<string> $extendedKeyUsages
@@ -58,9 +58,9 @@ class DomainSslChainLookupResponseSslCertificatesItemExtensions extends JsonSeri
 
     /**
      * @param array{
-     *   authorityKeyIdentifier: string,
-     *   subjectKeyIdentifier: string,
-     *   keyUsages: array<string>,
+     *   authorityKeyIdentifier?: ?string,
+     *   subjectKeyIdentifier?: ?string,
+     *   keyUsages?: ?array<string>,
      *   extendedKeyUsages?: ?array<string>,
      *   crlDistributionPoints?: ?array<string>,
      *   authorityInfoAccess?: ?DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess,
@@ -69,11 +69,11 @@ class DomainSslChainLookupResponseSslCertificatesItemExtensions extends JsonSeri
      * } $values
      */
     public function __construct(
-        array $values,
+        array $values = [],
     ) {
-        $this->authorityKeyIdentifier = $values['authorityKeyIdentifier'];
-        $this->subjectKeyIdentifier = $values['subjectKeyIdentifier'];
-        $this->keyUsages = $values['keyUsages'];
+        $this->authorityKeyIdentifier = $values['authorityKeyIdentifier'] ?? null;
+        $this->subjectKeyIdentifier = $values['subjectKeyIdentifier'] ?? null;
+        $this->keyUsages = $values['keyUsages'] ?? null;
         $this->extendedKeyUsages = $values['extendedKeyUsages'] ?? null;
         $this->crlDistributionPoints = $values['crlDistributionPoints'] ?? null;
         $this->authorityInfoAccess = $values['authorityInfoAccess'] ?? null;

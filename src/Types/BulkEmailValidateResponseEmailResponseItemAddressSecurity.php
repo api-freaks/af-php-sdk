@@ -26,16 +26,16 @@ class BulkEmailValidateResponseEmailResponseItemAddressSecurity extends JsonSeri
     public bool $isProxy;
 
     /**
-     * @var string $proxyType
+     * @var ?string $proxyType
      */
     #[JsonProperty('proxy_type')]
-    public string $proxyType;
+    public ?string $proxyType;
 
     /**
-     * @var string $proxyProvider
+     * @var ?string $proxyProvider
      */
     #[JsonProperty('proxy_provider')]
-    public string $proxyProvider;
+    public ?string $proxyProvider;
 
     /**
      * @var bool $isAnonymous
@@ -78,14 +78,14 @@ class BulkEmailValidateResponseEmailResponseItemAddressSecurity extends JsonSeri
      *   threatScore: float,
      *   isTor: bool,
      *   isProxy: bool,
-     *   proxyType: string,
-     *   proxyProvider: string,
      *   isAnonymous: bool,
      *   isKnownAttacker: bool,
      *   isSpam: bool,
      *   isBot: bool,
      *   isCloudProvider: bool,
      *   cloudProvider: string,
+     *   proxyType?: ?string,
+     *   proxyProvider?: ?string,
      * } $values
      */
     public function __construct(
@@ -94,8 +94,8 @@ class BulkEmailValidateResponseEmailResponseItemAddressSecurity extends JsonSeri
         $this->threatScore = $values['threatScore'];
         $this->isTor = $values['isTor'];
         $this->isProxy = $values['isProxy'];
-        $this->proxyType = $values['proxyType'];
-        $this->proxyProvider = $values['proxyProvider'];
+        $this->proxyType = $values['proxyType'] ?? null;
+        $this->proxyProvider = $values['proxyProvider'] ?? null;
         $this->isAnonymous = $values['isAnonymous'];
         $this->isKnownAttacker = $values['isKnownAttacker'];
         $this->isSpam = $values['isSpam'];

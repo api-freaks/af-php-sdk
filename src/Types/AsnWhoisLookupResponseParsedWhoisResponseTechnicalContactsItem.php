@@ -15,16 +15,16 @@ class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem extends Jso
     public string $handle;
 
     /**
-     * @var string $name
+     * @var ?string $name
      */
     #[JsonProperty('name')]
-    public string $name;
+    public ?string $name;
 
     /**
-     * @var array<string> $email
+     * @var ?array<string> $email
      */
     #[JsonProperty('email'), ArrayType(['string'])]
-    public array $email;
+    public ?array $email;
 
     /**
      * @var ?array<string> $phone
@@ -41,8 +41,8 @@ class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem extends Jso
     /**
      * @param array{
      *   handle: string,
-     *   name: string,
-     *   email: array<string>,
+     *   name?: ?string,
+     *   email?: ?array<string>,
      *   phone?: ?array<string>,
      *   source?: ?string,
      * } $values
@@ -51,8 +51,8 @@ class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem extends Jso
         array $values,
     ) {
         $this->handle = $values['handle'];
-        $this->name = $values['name'];
-        $this->email = $values['email'];
+        $this->name = $values['name'] ?? null;
+        $this->email = $values['email'] ?? null;
         $this->phone = $values['phone'] ?? null;
         $this->source = $values['source'] ?? null;
     }
