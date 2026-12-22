@@ -14,22 +14,22 @@ class EmailValidateResponseDomain extends JsonSerializableType
     public string $name;
 
     /**
-     * @var bool $disposable
+     * @var ?bool $disposable
      */
     #[JsonProperty('disposable')]
-    public bool $disposable;
+    public ?bool $disposable;
 
     /**
-     * @var bool $spam
+     * @var ?bool $spam
      */
     #[JsonProperty('spam')]
-    public bool $spam;
+    public ?bool $spam;
 
     /**
-     * @var bool $free
+     * @var ?bool $free
      */
     #[JsonProperty('free')]
-    public bool $free;
+    public ?bool $free;
 
     /**
      * @var ?bool $catchAll
@@ -46,10 +46,10 @@ class EmailValidateResponseDomain extends JsonSerializableType
     /**
      * @param array{
      *   name: string,
-     *   disposable: bool,
-     *   spam: bool,
-     *   free: bool,
      *   validDomain: bool,
+     *   disposable?: ?bool,
+     *   spam?: ?bool,
+     *   free?: ?bool,
      *   catchAll?: ?bool,
      * } $values
      */
@@ -57,9 +57,9 @@ class EmailValidateResponseDomain extends JsonSerializableType
         array $values,
     ) {
         $this->name = $values['name'];
-        $this->disposable = $values['disposable'];
-        $this->spam = $values['spam'];
-        $this->free = $values['free'];
+        $this->disposable = $values['disposable'] ?? null;
+        $this->spam = $values['spam'] ?? null;
+        $this->free = $values['free'] ?? null;
         $this->catchAll = $values['catchAll'] ?? null;
         $this->validDomain = $values['validDomain'];
     }

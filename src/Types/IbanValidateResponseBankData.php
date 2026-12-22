@@ -35,10 +35,10 @@ class IbanValidateResponseBankData extends JsonSerializableType
     public ?string $branchCode;
 
     /**
-     * @var string $country Country name extracted from IBAN.
+     * @var ?string $country Country name extracted from IBAN.
      */
     #[JsonProperty('country')]
-    public string $country;
+    public ?string $country;
 
     /**
      * @var string $countryIso2 Alpha-2 standard country code extracted from IBAN.
@@ -65,10 +65,10 @@ class IbanValidateResponseBankData extends JsonSerializableType
     public ?string $account;
 
     /**
-     * @var bool $sepa Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
+     * @var ?bool $sepa Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
      */
     #[JsonProperty('sepa')]
-    public bool $sepa;
+    public ?bool $sepa;
 
     /**
      * @var ?string $branchName Name of the branch or office. Null when not resolvable.
@@ -90,16 +90,16 @@ class IbanValidateResponseBankData extends JsonSerializableType
 
     /**
      * @param array{
-     *   country: string,
      *   countryIso2: string,
-     *   sepa: bool,
      *   bic?: ?string,
      *   bank?: ?string,
      *   bankCode?: ?string,
      *   branchCode?: ?string,
+     *   country?: ?string,
      *   city?: ?string,
      *   address?: ?string,
      *   account?: ?string,
+     *   sepa?: ?bool,
      *   branchName?: ?string,
      *   institType?: ?string,
      *   postalCode?: ?string,
@@ -112,12 +112,12 @@ class IbanValidateResponseBankData extends JsonSerializableType
         $this->bank = $values['bank'] ?? null;
         $this->bankCode = $values['bankCode'] ?? null;
         $this->branchCode = $values['branchCode'] ?? null;
-        $this->country = $values['country'];
+        $this->country = $values['country'] ?? null;
         $this->countryIso2 = $values['countryIso2'];
         $this->city = $values['city'] ?? null;
         $this->address = $values['address'] ?? null;
         $this->account = $values['account'] ?? null;
-        $this->sepa = $values['sepa'];
+        $this->sepa = $values['sepa'] ?? null;
         $this->branchName = $values['branchName'] ?? null;
         $this->institType = $values['institType'] ?? null;
         $this->postalCode = $values['postalCode'] ?? null;

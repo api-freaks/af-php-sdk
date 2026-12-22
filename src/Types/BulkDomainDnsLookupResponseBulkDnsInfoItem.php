@@ -40,10 +40,10 @@ class BulkDomainDnsLookupResponseBulkDnsInfoItem extends JsonSerializableType
     public ?string $ipAddress;
 
     /**
-     * @var BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes $dnsTypes
+     * @var ?BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes $dnsTypes
      */
     #[JsonProperty('dnsTypes')]
-    public BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes $dnsTypes;
+    public ?BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes $dnsTypes;
 
     /**
      * @var array<(
@@ -62,7 +62,6 @@ class BulkDomainDnsLookupResponseBulkDnsInfoItem extends JsonSerializableType
      * @param array{
      *   status: bool,
      *   queryTime: string,
-     *   dnsTypes: BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes,
      *   dnsRecords: array<(
      *    BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItemAddress
      *   |BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItemPriority
@@ -74,6 +73,7 @@ class BulkDomainDnsLookupResponseBulkDnsInfoItem extends JsonSerializableType
      *   domainName?: ?string,
      *   domainRegistered?: ?bool,
      *   ipAddress?: ?string,
+     *   dnsTypes?: ?BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes,
      * } $values
      */
     public function __construct(
@@ -84,7 +84,7 @@ class BulkDomainDnsLookupResponseBulkDnsInfoItem extends JsonSerializableType
         $this->domainName = $values['domainName'] ?? null;
         $this->domainRegistered = $values['domainRegistered'] ?? null;
         $this->ipAddress = $values['ipAddress'] ?? null;
-        $this->dnsTypes = $values['dnsTypes'];
+        $this->dnsTypes = $values['dnsTypes'] ?? null;
         $this->dnsRecords = $values['dnsRecords'];
     }
 

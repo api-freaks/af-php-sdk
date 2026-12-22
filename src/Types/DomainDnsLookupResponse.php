@@ -34,10 +34,10 @@ class DomainDnsLookupResponse extends JsonSerializableType
     public ?bool $domainRegistered;
 
     /**
-     * @var DomainDnsLookupResponseDnsTypes $dnsTypes
+     * @var ?DomainDnsLookupResponseDnsTypes $dnsTypes
      */
     #[JsonProperty('dnsTypes')]
-    public DomainDnsLookupResponseDnsTypes $dnsTypes;
+    public ?DomainDnsLookupResponseDnsTypes $dnsTypes;
 
     /**
      * @var array<(
@@ -62,7 +62,6 @@ class DomainDnsLookupResponse extends JsonSerializableType
      * @param array{
      *   status: bool,
      *   queryTime: string,
-     *   dnsTypes: DomainDnsLookupResponseDnsTypes,
      *   dnsRecords: array<(
      *    DomainDnsLookupResponseDnsRecordsItemAddress
      *   |DomainDnsLookupResponseDnsRecordsItemPriority
@@ -73,6 +72,7 @@ class DomainDnsLookupResponse extends JsonSerializableType
      * )>,
      *   domainName?: ?string,
      *   domainRegistered?: ?bool,
+     *   dnsTypes?: ?DomainDnsLookupResponseDnsTypes,
      *   ipAddress?: ?string,
      * } $values
      */
@@ -83,7 +83,7 @@ class DomainDnsLookupResponse extends JsonSerializableType
         $this->queryTime = $values['queryTime'];
         $this->domainName = $values['domainName'] ?? null;
         $this->domainRegistered = $values['domainRegistered'] ?? null;
-        $this->dnsTypes = $values['dnsTypes'];
+        $this->dnsTypes = $values['dnsTypes'] ?? null;
         $this->dnsRecords = $values['dnsRecords'];
         $this->ipAddress = $values['ipAddress'] ?? null;
     }
