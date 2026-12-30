@@ -167,6 +167,8 @@ use Apifreaks\Requests\ScreenshotCaptureRequest;
 use Apifreaks\Types\ScreenshotCaptureResponse;
 use Apifreaks\Requests\BulkScreenshotCaptureRequest;
 use Apifreaks\Types\BulkScreenshotCaptureResponse;
+use Apifreaks\Requests\OcrPredictRequest;
+use Apifreaks\Types\OcrPredictResponse;
 use Apifreaks\Requests\CurrencyLatestRatesRequest;
 use Apifreaks\Types\CurrencyLatestRatesResponse;
 use Apifreaks\Requests\CurrencyHistoricalRatesRequest;
@@ -6678,6 +6680,89 @@ class ApifreaksClient
                     return null;
                 }
                 return BulkScreenshotCaptureResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            if (!isset($statusCode)) {
+                // Raised before any response arrived: the request body could not be serialized.
+                throw new ApifreaksException(message: "Failed to serialize request: {$e->getMessage()}", previous: $e);
+            }
+            throw new ApifreaksApiException(message: "Failed to deserialize response: {$e->getMessage()}", statusCode: $statusCode, body: $json ?? null, previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApifreaksException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApifreaksApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+     *
+     * Example:
+     * ```php
+     * $client->ocrPredict(
+     *     new OcrPredictRequest([
+     *         'apiKey' => 'apiKey',
+     *         'model' => OcrPredictRequestModel::OcrV1->value,
+     *         'file' => File::createFromString("example_file", "example_file"),
+     *     ]),
+     * );
+     * ```
+     *
+     * @param OcrPredictRequest $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     * } $options
+     * @return ?OcrPredictResponse
+     * @throws ApifreaksException
+     * @throws ApifreaksApiException
+     */
+    public function ocrPredict(OcrPredictRequest $request, ?array $options = null): ?OcrPredictResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        $query['apiKey'] = $request->apiKey;
+        $query['model'] = $request->model;
+        if ($request->url !== null) {
+            $query['url'] = $request->url;
+        }
+        if ($request->pageRange !== null) {
+            $query['page_range'] = $request->pageRange;
+        }
+        if ($request->zone !== null) {
+            $query['zone'] = $request->zone;
+        }
+        if ($request->newLine !== null) {
+            $query['new_line'] = $request->newLine;
+        }
+        $body = new MultipartFormData();
+        if ($request->file !== null) {
+            $body->addPart($request->file->toMultipartFormDataPart('file'));
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new MultipartApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v1.0/ocr/predict",
+                    method: HttpMethod::POST,
+                    query: $query,
+                    body: $body,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return OcrPredictResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             if (!isset($statusCode)) {
