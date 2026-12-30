@@ -88,7 +88,13 @@ class RawClient
         $timeout = $opts['timeout'] ?? $this->options['timeout'] ?? null;
         $maxRetries = $opts['maxRetries'] ?? null;
 
-        return $this->client->send($httpRequest, $timeout, $maxRetries);
+        // Patched (fix_php_redact_error_url.py, PHP-KEYLEAK): the HTTP client's message quotes the
+        // request URL, whose query string carries the API key.
+        try {
+            return $this->client->send($httpRequest, $timeout, $maxRetries);
+        } catch (\Psr\Http\Client\ClientExceptionInterface $e) {
+            throw new RedactedClientException($e);
+        }
     }
 
     /**
