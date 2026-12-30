@@ -25,7 +25,7 @@ The Apifreaks PHP library provides convenient access to the Apifreaks APIs from 
 Install the package with Composer:
 
 ```sh
-composer require apifreaks/sdk:^2.0.2
+composer require apifreaks/sdk:^2.1.0
 ```
 
 ## Reference

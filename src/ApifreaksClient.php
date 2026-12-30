@@ -55,6 +55,10 @@ use Apifreaks\Requests\DisposableEmailCheckV2Request;
 use Apifreaks\Types\DisposableEmailCheckV2Response;
 use Apifreaks\Requests\BulkDisposableEmailCheckV2Request;
 use Apifreaks\Types\BulkDisposableEmailCheckV2Response;
+use Apifreaks\Requests\EmailValidateV2Request;
+use Apifreaks\Types\EmailValidateV2Response;
+use Apifreaks\Requests\BulkEmailValidateV2Request;
+use Apifreaks\Types\BulkEmailValidateV2Response;
 use Apifreaks\Requests\PhoneValidateRequest;
 use Apifreaks\Types\PhoneValidateResponse;
 use Apifreaks\Requests\BulkPhoneValidateRequest;
@@ -89,6 +93,13 @@ use Apifreaks\Requests\DomainWhoisLookupV2Request;
 use Apifreaks\Types\DomainWhoisLookupV2Response;
 use Apifreaks\Requests\BulkDomainWhoisLookupV2Request;
 use Apifreaks\Types\BulkDomainWhoisLookupV2Response;
+use Apifreaks\Requests\DomainAvailabilityCheckV2Request;
+use Apifreaks\Types\DomainAvailabilityCheckV2Response;
+use Apifreaks\Requests\BulkDomainAvailabilityCheckV2Request;
+use Apifreaks\Types\BulkDomainAvailabilityCheckV2Response;
+use Apifreaks\Requests\DomainAvailabilitySuggestionsV2Request;
+use Apifreaks\Types\DomainAvailabilitySuggestionsV2ResponseAvailability;
+use Apifreaks\Types\DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse;
 use Apifreaks\Requests\CommodityLatestRatesV2Request;
 use Apifreaks\Types\CommodityLatestRatesV2Response;
 use Apifreaks\Requests\CommodityHistoricalRatesV2Request;
@@ -1952,6 +1963,148 @@ class ApifreaksClient
     }
 
     /**
+     * Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+     *
+     * Example:
+     * ```php
+     * $client->emailValidateV2(
+     *     new EmailValidateV2Request([
+     *         'apiKey' => 'apiKey',
+     *         'email' => 'email',
+     *     ]),
+     * );
+     * ```
+     *
+     * @param EmailValidateV2Request $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?EmailValidateV2Response
+     * @throws ApifreaksException
+     * @throws ApifreaksApiException
+     */
+    public function emailValidateV2(EmailValidateV2Request $request, ?array $options = null): ?EmailValidateV2Response
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        $query['apiKey'] = $request->apiKey;
+        if ($request->format !== null) {
+            $query['format'] = $request->format;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v2.0/email-validation/single",
+                    method: HttpMethod::POST,
+                    query: $query,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return EmailValidateV2Response::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            if (!isset($statusCode)) {
+                // Raised before any response arrived: the request body could not be serialized.
+                throw new ApifreaksException(message: "Failed to serialize request: {$e->getMessage()}", previous: $e);
+            }
+            throw new ApifreaksApiException(message: "Failed to deserialize response: {$e->getMessage()}", statusCode: $statusCode, body: $json ?? null, previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApifreaksException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApifreaksApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+     *
+     * Example:
+     * ```php
+     * $client->bulkEmailValidateV2(
+     *     new BulkEmailValidateV2Request([
+     *         'apiKey' => 'apiKey',
+     *         'emailData' => [
+     *             new BulkEmailValidateV2RequestEmailDataItem([
+     *                 'email' => 'email',
+     *             ]),
+     *         ],
+     *     ]),
+     * );
+     * ```
+     *
+     * @param BulkEmailValidateV2Request $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?BulkEmailValidateV2Response
+     * @throws ApifreaksException
+     * @throws ApifreaksApiException
+     */
+    public function bulkEmailValidateV2(BulkEmailValidateV2Request $request, ?array $options = null): ?BulkEmailValidateV2Response
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        $query['apiKey'] = $request->apiKey;
+        if ($request->format !== null) {
+            $query['format'] = $request->format;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v2.0/email-validation/bulk",
+                    method: HttpMethod::POST,
+                    query: $query,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return BulkEmailValidateV2Response::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            if (!isset($statusCode)) {
+                // Raised before any response arrived: the request body could not be serialized.
+                throw new ApifreaksException(message: "Failed to serialize request: {$e->getMessage()}", previous: $e);
+            }
+            throw new ApifreaksApiException(message: "Failed to deserialize response: {$e->getMessage()}", statusCode: $statusCode, body: $json ?? null, previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApifreaksException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApifreaksApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
      * Validates a single phone number and returns detailed metadata including carrier, line type, geolocation, time zones, and standardized formats.
      *
      * Example:
@@ -3174,6 +3327,233 @@ class ApifreaksClient
                     return null;
                 }
                 return BulkDomainWhoisLookupV2Response::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            if (!isset($statusCode)) {
+                // Raised before any response arrived: the request body could not be serialized.
+                throw new ApifreaksException(message: "Failed to serialize request: {$e->getMessage()}", previous: $e);
+            }
+            throw new ApifreaksApiException(message: "Failed to deserialize response: {$e->getMessage()}", statusCode: $statusCode, body: $json ?? null, previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApifreaksException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApifreaksApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+     *
+     * Example:
+     * ```php
+     * $client->domainAvailabilityCheckV2(
+     *     new DomainAvailabilityCheckV2Request([
+     *         'apiKey' => 'apiKey',
+     *         'domain' => 'domain',
+     *     ]),
+     * );
+     * ```
+     *
+     * @param DomainAvailabilityCheckV2Request $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?DomainAvailabilityCheckV2Response
+     * @throws ApifreaksException
+     * @throws ApifreaksApiException
+     */
+    public function domainAvailabilityCheckV2(DomainAvailabilityCheckV2Request $request, ?array $options = null): ?DomainAvailabilityCheckV2Response
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        $query['apiKey'] = $request->apiKey;
+        $query['domain'] = $request->domain;
+        if ($request->format !== null) {
+            $query['format'] = $request->format;
+        }
+        if ($request->source !== null) {
+            $query['source'] = $request->source;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v2.0/domain/availability",
+                    method: HttpMethod::GET,
+                    query: $query,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return DomainAvailabilityCheckV2Response::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            if (!isset($statusCode)) {
+                // Raised before any response arrived: the request body could not be serialized.
+                throw new ApifreaksException(message: "Failed to serialize request: {$e->getMessage()}", previous: $e);
+            }
+            throw new ApifreaksApiException(message: "Failed to deserialize response: {$e->getMessage()}", statusCode: $statusCode, body: $json ?? null, previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApifreaksException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApifreaksApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+     *
+     * Example:
+     * ```php
+     * $client->bulkDomainAvailabilityCheckV2(
+     *     new BulkDomainAvailabilityCheckV2Request([
+     *         'apiKey' => 'apiKey',
+     *         'domainNames' => [
+     *             'domainNames',
+     *         ],
+     *     ]),
+     * );
+     * ```
+     *
+     * @param BulkDomainAvailabilityCheckV2Request $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?BulkDomainAvailabilityCheckV2Response
+     * @throws ApifreaksException
+     * @throws ApifreaksApiException
+     */
+    public function bulkDomainAvailabilityCheckV2(BulkDomainAvailabilityCheckV2Request $request, ?array $options = null): ?BulkDomainAvailabilityCheckV2Response
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        $query['apiKey'] = $request->apiKey;
+        if ($request->format !== null) {
+            $query['format'] = $request->format;
+        }
+        if ($request->source !== null) {
+            $query['source'] = $request->source;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v2.0/domain/availability",
+                    method: HttpMethod::POST,
+                    query: $query,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return BulkDomainAvailabilityCheckV2Response::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            if (!isset($statusCode)) {
+                // Raised before any response arrived: the request body could not be serialized.
+                throw new ApifreaksException(message: "Failed to serialize request: {$e->getMessage()}", previous: $e);
+            }
+            throw new ApifreaksApiException(message: "Failed to deserialize response: {$e->getMessage()}", statusCode: $statusCode, body: $json ?? null, previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApifreaksException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApifreaksApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+     *
+     * Example:
+     * ```php
+     * $client->domainAvailabilitySuggestionsV2(
+     *     new DomainAvailabilitySuggestionsV2Request([
+     *         'apiKey' => 'apiKey',
+     *         'domain' => 'domain',
+     *     ]),
+     * );
+     * ```
+     *
+     * @param DomainAvailabilitySuggestionsV2Request $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return (
+     *    DomainAvailabilitySuggestionsV2ResponseAvailability
+     *   |DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+     * )|null
+     * @throws ApifreaksException
+     * @throws ApifreaksApiException
+     */
+    public function domainAvailabilitySuggestionsV2(DomainAvailabilitySuggestionsV2Request $request, ?array $options = null): DomainAvailabilitySuggestionsV2ResponseAvailability|DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse|null
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $query = [];
+        $query['apiKey'] = $request->apiKey;
+        $query['domain'] = $request->domain;
+        if ($request->format !== null) {
+            $query['format'] = $request->format;
+        }
+        if ($request->source !== null) {
+            $query['source'] = $request->source;
+        }
+        if ($request->sug !== null) {
+            $query['sug'] = $request->sug;
+        }
+        if ($request->count !== null) {
+            $query['count'] = $request->count;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "v2.0/domain/availability/suggestions",
+                    method: HttpMethod::GET,
+                    query: $query,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return JsonDecoder::decodeUnion($json, new Union(DomainAvailabilitySuggestionsV2ResponseAvailability::class, DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse::class)); // @phpstan-ignore-line
             }
         } catch (JsonException $e) {
             if (!isset($statusCode)) {
